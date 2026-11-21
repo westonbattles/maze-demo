@@ -4,7 +4,7 @@
 <br>
 <br>
 <br>
-<h3> Designing The Maze Generation Algorithm </h3>
+<h3> Designing A Maze Generation Algorithm </h3>
 
 ***
 

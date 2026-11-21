@@ -38,17 +38,79 @@ hr {
 
 body {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   font-size: 18px;
   line-height: 1.6;
 }
 
+.site-header {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  height: 48px;
+  transition: height 250ms ease;
+}
+.site-header:has(#navhider[aria-expanded="false"]) { height: 0; }
+.topnav {
+  display: flex;
+  align-items: stretch;
+  height: 48px;
+  padding-right: 48px;
+  overflow: hidden;
+  background: #18222e;
+  line-height: normal;
+  transition: transform 250ms ease;
+}
+.topnav[inert] { transform: translateY(-100%); }
+.topnav a {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: #f2f2f2;
+  font: 17px "Lucida Console", monospace;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topnav a:hover { background: #000; }
+.topnav .home-link { padding: 0 5px; }
+.topnav .home-link img { display: block; width: 28px; }
+#navhider {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: #18222e;
+  cursor: pointer;
+}
+#navhider:hover { background: #000; }
+#navhider img { display: block; width: 30px; margin: auto; transition: transform 250ms ease; }
+#navhider[aria-expanded="false"] img { transform: rotate(180deg); }
+#navhider:focus-visible { outline: 2px solid #e3e8ee; outline-offset: -3px; }
+.page-shell { position: relative; display: flex; justify-content: center; flex: 1; }
+.page-shell > .back-link {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  color: #c5cbd5;
+  font: inherit;
+  font-size: .9em;
+  text-decoration: none;
+}
+.page-shell > .back-link:hover { color: #fff; text-decoration: underline; text-decoration-skip-ink: none; text-underline-offset: 0.16em; }
+
 .page {
   width: min(100%, 852px);
-  min-height: 100vh;
+  min-height: 0;
   margin-inline: auto;
   padding: 44px 48px 76px;
   background: #18222e;
-  border-inline: 1px solid #344354;
+  border: 1px solid #344354;
 }
 
 .post {
@@ -138,10 +200,19 @@ pre code {
 
   .page {
     width: calc(100% - 24px);
-    padding: 28px 20px 48px;
+    padding: 68px 20px 48px;
   }
+  .page-shell > .back-link { top: 20px; left: 24px; }
 
   pre {
     padding: 16px;
   }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .page { padding-top: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .topnav, #navhider img { transition: none; }
 }

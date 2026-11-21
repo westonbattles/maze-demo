@@ -16,6 +16,18 @@ const html = await renderObsidian(markdown, import.meta.env.BASE_URL);
     <title>(vizualization demo)</title>
   </head>
   <body>
+    <header class="site-header">
+      <nav class="topnav" id="movenavbar" aria-label="Main navigation">
+        <a class="home-link" href="https://westonbattles.github.io/"><img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/nav-home.png`} alt="Home" /></a>
+        <a href="https://westonbattles.github.io/portfolio.html">Portfolio</a>
+        <a href="https://westonbattles.github.io/resume.pdf">Resume</a>
+      </nav>
+      <button type="button" id="navhider" aria-label="Toggle navigation" aria-controls="movenavbar" aria-expanded="true">
+        <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/nav-arrow.png`} alt="" />
+      </button>
+    </header>
+    <div class="page-shell">
+      <a class="back-link" href="https://westonbattles.github.io/portfolio.html"><span class="back-arrow" aria-hidden="true">←</span> <span class="back-label">All projects</span></a>
     <main class="page">
       <h3>Maze Generation Demo</h3>
       <UnityDemo />
@@ -23,5 +35,15 @@ const html = await renderObsidian(markdown, import.meta.env.BASE_URL);
       
       <article class="post" set:html={html} />
     </main>
+    </div>
+    <script>
+      const nav = document.getElementById('movenavbar');
+      const toggle = document.getElementById('navhider');
+      toggle?.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        nav?.toggleAttribute('inert', expanded);
+      });
+    </script>
   </body>
 </html>
