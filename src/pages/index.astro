@@ -4,6 +4,7 @@ import markdown from '../content/maze.md?raw';
 import { renderObsidian } from '../lib/render-obsidian.mjs';
 import '../styles/article.css';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const html = await renderObsidian(markdown, import.meta.env.BASE_URL);
 ---
 
@@ -13,6 +14,8 @@ const html = await renderObsidian(markdown, import.meta.env.BASE_URL);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#18222e" />
+    <link rel="icon" type="image/png" sizes="64x64" href={`${base}/wb.png`} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}/wb.svg`} />
     <title>(vizualization demo)</title>
   </head>
   <body>
